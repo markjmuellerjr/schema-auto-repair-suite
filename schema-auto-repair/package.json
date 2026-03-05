@@ -1,0 +1,20 @@
+{
+  "name": "schema-auto-repair",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Schema Auto-Repair Suite — deterministic reliability layer for agent workflows",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.8.13",
+    "typescript": "~5.6.3"
+  },
+  "packageManager": "pnpm@9.14.2",
+  "engines": {
+    "node": ">=20"
+  }
+}
