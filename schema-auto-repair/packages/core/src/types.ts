@@ -8,7 +8,7 @@
 export type JSONSchema = Record<string, unknown>;
 
 // --- Common ---
-export type InputFormat = "json" | "ndjson";
+export type InputFormat = "json" | "ndjson" | "csv";
 export type PolicyProfile = "strict" | "pragmatic" | "etl";
 export type Severity = "blocking" | "warning";
 
@@ -133,4 +133,33 @@ export interface ReceiptResponse {
   canonicalization: "stable-json";
   ops: RepairOp[];
   createdAt: string;
+}
+
+// --- CSV ingestion (V1.5) ---
+/** Parsed values are string or null only; type coercion is done by repair, not parser. */
+export type CsvRow = Record<string, string | null>;
+
+export interface CsvParseOptions {
+  delimiter?: "," | "\t" | ";" | string;
+  quote?: '"' | string;
+  escape?: '"' | "\\" | string;
+  /** true = use first row as headers (default); or explicit header names. */
+  headers?: true | string[];
+  skipEmptyLines?: boolean;
+  trim?: boolean;
+  /** Tokens to treat as null (e.g. ["", "NULL", "null", "N/A"]). Not auto-applied in strict policy. */
+  nullTokens?: string[];
+  rowLimit?: number;
+}
+
+export interface CsvParseError {
+  row: number;
+  column?: string;
+  message: string;
+}
+
+export interface CsvParseResponse {
+  rows: CsvRow[];
+  meta: { rowCount: number; headers: string[] };
+  errors?: CsvParseError[];
 }

@@ -6,12 +6,12 @@ MCP server that exposes the Schema Auto-Repair core as tools for agents (Cursor,
 
 | Tool | Description |
 |------|-------------|
-| `infer_schema` | Infer a JSON Schema from an array of sample objects. |
-| `validate` | Validate data against a JSON Schema; returns `valid` and `errors` with JSON Pointer paths. |
-| `repair` | Deterministically repair data (coerce types, normalize dates/null, handle unknown fields). |
+| `infer_schema` | Infer a JSON Schema from sample objects or from CSV (`format: "csv"`, `csv`, `csvOptions`). |
+| `validate` | Validate data or CSV (`format: "csv"`) against a schema; paths for CSV are like `/rows/0/field`. |
+| `repair` | Repair data or CSV; for CSV the result is `{ rows: [...] }`. |
 | `repair_receipt` | Create an audit receipt (hashBefore, hashAfter, receiptId) for a repair run. |
 
-Inputs and outputs match the core library contracts. Tool results include both `content` (JSON text) and `structuredContent` (parsed object).
+Inputs and outputs match the core library contracts. CSV is parsed to string/null only; type coercion is applied by the repair engine per policy. Tool results include both `content` (JSON text) and `structuredContent` (parsed object).
 
 ## Run
 

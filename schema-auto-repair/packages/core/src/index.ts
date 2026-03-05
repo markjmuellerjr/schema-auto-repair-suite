@@ -7,6 +7,13 @@ export { inferSchema } from "./infer/infer.js";
 export { validate } from "./validate/validate.js";
 export { repair } from "./repair/repair.js";
 export { createReceipt } from "./receipt/receipt.js";
+export {
+  parseCsv,
+  inferSchemaFromCsv,
+  validateCsv,
+  repairCsv,
+  CSV_WRAPPED_ROOT,
+} from "./ingest/csv.js";
 
 export type {
   JSONSchema,
@@ -30,4 +37,8 @@ export type {
   ReceiptOptions,
   ReceiptRequest,
   ReceiptResponse,
+  CsvRow,
+  CsvParseOptions,
+  CsvParseError,
+  CsvParseResponse,
 } from "./types.js";
